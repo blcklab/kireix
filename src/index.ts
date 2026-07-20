@@ -1,0 +1,5 @@
+export * from './core'
+export { createThemeBootstrapScript, createThemeStyle } from './ssr'
+export { DEFAULT_KIREIX_STORAGE_KEY, createLocalStoragePreferenceAdapter } from './persistence'
+export { KIREIX_PREMIUM_THEME_IDS, type KireixPremiumThemeId } from './catalog'
+export { premiumThemePlugin, premiumThemes } from './presets'

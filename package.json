@@ -1,0 +1,139 @@
+{
+  "name": "@blcklab/kireix",
+  "version": "1.0.0",
+  "description": "Production-ready, framework-agnostic theme registry with dynamic plugins, semantic CSS variables, SSR helpers, and premium light/dark presets.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      },
+      "default": "./dist/core.js"
+    },
+    "./catalog": {
+      "import": {
+        "types": "./dist/catalog.d.ts",
+        "default": "./dist/catalog.js"
+      },
+      "require": {
+        "types": "./dist/catalog.d.cts",
+        "default": "./dist/catalog.cjs"
+      },
+      "default": "./dist/catalog.js"
+    },
+    "./presets": {
+      "import": {
+        "types": "./dist/presets.d.ts",
+        "default": "./dist/presets.js"
+      },
+      "require": {
+        "types": "./dist/presets.d.cts",
+        "default": "./dist/presets.cjs"
+      },
+      "default": "./dist/presets.js"
+    },
+    "./ssr": {
+      "import": {
+        "types": "./dist/ssr.d.ts",
+        "default": "./dist/ssr.js"
+      },
+      "require": {
+        "types": "./dist/ssr.d.cts",
+        "default": "./dist/ssr.cjs"
+      },
+      "default": "./dist/ssr.js"
+    },
+    "./persistence": {
+      "import": {
+        "types": "./dist/persistence.d.ts",
+        "default": "./dist/persistence.js"
+      },
+      "require": {
+        "types": "./dist/persistence.d.cts",
+        "default": "./dist/persistence.cjs"
+      },
+      "default": "./dist/persistence.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PUBLISHING.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "PLUGIN_AUTHORING.md",
+    "SECURITY.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node ./scripts/clean.mjs",
+    "build": "node ./scripts/build.mjs",
+    "type-check": "tsc --noEmit",
+    "test:unit": "node --test ./test/*.test.mjs",
+    "test": "npm run build && npm run test:unit",
+    "lint:package": "publint",
+    "check:types": "attw --pack . --profile node16",
+    "verify:version": "node ./scripts/verify-version.mjs",
+    "verify:package": "node ./scripts/verify-package.mjs",
+    "size": "node ./scripts/check-size.mjs",
+    "check": "npm run docs:check && npm run type-check && npm test && npm run verify:version && npm run lint:package && npm run check:types && npm run verify:package && npm run size && npm pack --dry-run",
+    "prepublishOnly": "npm run check",
+    "docs:check": "node ./scripts/check-docs.mjs"
+  },
+  "keywords": [
+    "theme",
+    "theming",
+    "design-system",
+    "css-variables",
+    "light-mode",
+    "dark-mode",
+    "framework-agnostic",
+    "presets",
+    "ssr",
+    "theme-plugin",
+    "theme-registry"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blcklab/kireix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blcklab/kireix/issues"
+  },
+  "homepage": "https://github.com/blcklab/kireix#readme",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "esbuild": "^0.27.7",
+    "publint": "^0.3.21",
+    "tsup": "^8.5.1",
+    "typescript": "~6.0.3"
+  },
+  "author": "Black Lab"
+}
