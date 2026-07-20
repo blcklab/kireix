@@ -1,6 +1,6 @@
 {
   "name": "@blcklab/kireix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Production-ready, framework-agnostic theme registry with dynamic plugins, semantic CSS variables, SSR helpers, and premium light/dark presets.",
   "type": "module",
   "main": "./dist/index.cjs",
