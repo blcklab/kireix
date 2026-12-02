@@ -1,0 +1,40 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>Scoped Themes</h1>
+      <p>Apply two independent token scopes on one page.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="kx-grid">
+    <section class="kx-panel kx-stack" id="kx-left">
+      <p class="kx-caption">Scope A / Current theme</p>
+      <h2>Observatory</h2>
+      <p>This panel follows the toolbar selection.</p>
+      <div class="kx-gradient"></div>
+      <span class="kx-notice kx-info">Independent token scope</span>
+    </section>
+    <section class="kx-panel kx-stack" id="kx-right">
+      <p class="kx-caption">Scope B / Independent theme</p>
+      <h2>Field notes</h2>
+      <label for="kx-other">Theme<select id="kx-other"></select></label>
+      <label for="kx-other-mode">Appearance<select id="kx-other-mode"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <div class="kx-gradient"></div>
+      <span class="kx-notice kx-success">Independent token scope</span>
+    </section>
+  </div>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

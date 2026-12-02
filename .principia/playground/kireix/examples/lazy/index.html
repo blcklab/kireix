@@ -1,0 +1,36 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>Lazy Registry</h1>
+      <p>Observe allowlisted asynchronous registration and deduplication.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <section class="kx-panel kx-stack">
+    <h2>Lazy plugin lifecycle</h2>
+    <p>Two concurrent requests target the same allowlisted theme. The loader returns a local plugin, with no network access.</p>
+    <div class="kx-grid">
+      <div><p class="kx-caption">Loader calls</p><div class="kx-number" id="kx-load-count">0</div></div>
+      <div><p class="kx-caption">Registry state</p><h2 id="kx-registry-state">Not loaded</h2></div>
+    </div>
+    <div class="kx-actions">
+      <button type="button" class="kx-primary" id="kx-load">Request twice</button>
+      <button type="button" id="kx-unknown">Probe unregistered ID</button>
+    </div>
+    <pre id="kx-log" role="status">Ready.</pre>
+  </section>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

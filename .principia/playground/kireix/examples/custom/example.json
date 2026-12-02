@@ -1,0 +1,8 @@
+{
+  "description": "Register an inherited brand theme with editable accents.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

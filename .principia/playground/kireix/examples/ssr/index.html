@@ -1,0 +1,32 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>SSR & CSS</h1>
+      <p>Generate theme CSS without applying it to the document.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <section class="kx-panel kx-stack">
+    <h2>Server-renderable theme CSS</h2>
+    <p>The generated rule is shown as text. No bootstrap script is executed and no browser storage is required.</p>
+    <pre id="kx-ssr"></pre>
+    <h3>Integration pattern</h3>
+    <pre>const theme = registry.resolve(themeId);
+  const css = createThemeStyle(theme, appearance);
+  // Include the generated CSS in your server-rendered page.</pre>
+  </section>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

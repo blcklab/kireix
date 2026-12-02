@@ -1,0 +1,8 @@
+{
+  "description": "Apply two independent token scopes on one page.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

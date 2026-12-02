@@ -1,0 +1,8 @@
+{
+  "description": "Compare every preset in either appearance.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

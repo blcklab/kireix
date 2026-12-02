@@ -1,0 +1,15 @@
+{
+  "title": "Kireix",
+  "description": "Framework-agnostic theme engine and semantic design tokens.",
+  "project": {
+    "label": "blcklab/kireix",
+    "url": "https://github.com/blcklab/kireix"
+  },
+  "ref": "master",
+  "content": {
+    "root": "docs"
+  },
+  "playground": {
+    "manifest": ".principia/playground.json"
+  }
+}

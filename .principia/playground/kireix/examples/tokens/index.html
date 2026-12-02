@@ -1,0 +1,34 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>Token Explorer</h1>
+      <p>Read real CSS variables and generated declarations.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <section class="kx-panel kx-stack">
+    <div class="kx-row">
+      <h2>Computed semantic tokens</h2>
+      <label for="kx-filter">Filter<input id="kx-filter" placeholder="accent, text, surface…"></label>
+    </div>
+    <div id="kx-tokens" class="kx-grid"></div>
+  </section>
+  <section class="kx-panel kx-stack kx-space">
+    <h2>Serialized CSS variables</h2>
+    <pre id="kx-css"></pre>
+  </section>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

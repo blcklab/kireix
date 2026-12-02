@@ -1,0 +1,8 @@
+{
+  "description": "Generate theme CSS without applying it to the document.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

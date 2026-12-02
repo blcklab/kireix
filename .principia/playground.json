@@ -1,0 +1,110 @@
+{
+  "title": "Kireix Playground",
+  "description": "A visual theme laboratory and engine reference.",
+  "defaultPlugin": "kireix",
+  "plugins": [
+    {
+      "id": "kireix",
+      "label": "Kireix",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/kireix",
+        "version": "1.0.1",
+        "path": "dist/index.js"
+      },
+      "examplesRoot": ".principia/playground/kireix/examples",
+      "defaultExample": "studio",
+      "examples": [
+        {
+          "id": "studio",
+          "label": "Theme Studio",
+          "description": "Explore twelve themes on a live design-system workspace.",
+          "group": "Studio",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "gallery",
+          "label": "Preset Gallery",
+          "description": "Compare every preset in either appearance.",
+          "group": "Studio",
+          "order": 20,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "components",
+          "label": "Component States",
+          "description": "Inspect interactive controls, semantic notices and focus.",
+          "group": "Studio",
+          "order": 30,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "tokens",
+          "label": "Token Explorer",
+          "description": "Read real CSS variables and generated declarations.",
+          "group": "Design system",
+          "order": 40,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "scopes",
+          "label": "Scoped Themes",
+          "description": "Apply two independent token scopes on one page.",
+          "group": "Design system",
+          "order": 50,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "custom",
+          "label": "Custom Theme",
+          "description": "Register an inherited brand theme with editable accents.",
+          "group": "Design system",
+          "order": 60,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "lazy",
+          "label": "Lazy Registry",
+          "description": "Observe allowlisted asynchronous registration and deduplication.",
+          "group": "Engine",
+          "order": 70,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "ssr",
+          "label": "SSR & CSS",
+          "description": "Generate theme CSS without applying it to the document.",
+          "group": "Engine",
+          "order": 80,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        }
+      ]
+    }
+  ]
+}

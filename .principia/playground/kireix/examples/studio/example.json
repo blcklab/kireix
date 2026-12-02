@@ -1,0 +1,8 @@
+{
+  "description": "Explore twelve themes on a live design-system workspace.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

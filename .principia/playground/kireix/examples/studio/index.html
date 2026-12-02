@@ -1,0 +1,78 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>Theme Studio</h1>
+      <p>Explore twelve themes on a live design-system workspace.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <section class="kx-stack">
+    <div class="kx-hero kx-stack">
+      <div class="kx-row">
+        <div>
+          <p class="kx-caption">Design system / Live preview</p>
+          <h2>One system. Twelve identities.</h2>
+          <p>Every surface here responds to the selected Kireix theme.</p>
+        </div>
+        <span class="kx-notice kx-success">Engine active</span>
+      </div>
+      <div class="kx-gradient"></div>
+      <div class="kx-grid">
+        <div>
+          <p class="kx-caption">Registered themes</p>
+          <div class="kx-number" id="kx-count">—</div>
+        </div>
+        <div>
+          <p class="kx-caption">Selected theme</p>
+          <h2 id="kx-selected">—</h2>
+        </div>
+        <div>
+          <p class="kx-caption">Appearance</p>
+          <h2 id="kx-appearance">Dark</h2>
+        </div>
+      </div>
+    </div>
+    <div class="kx-grid">
+      <section class="kx-panel kx-stack">
+        <h3>Semantic palette</h3>
+        <div class="kx-swatch-grid" id="kx-palette"></div>
+      </section>
+      <section class="kx-panel kx-stack">
+        <h3>Interface elements</h3>
+        <label for="kx-workspace">Workspace name
+          <input id="kx-workspace" value="Observatory">
+        </label>
+        <div class="kx-actions">
+          <button type="button" class="kx-primary" id="kx-action">Activate</button>
+          <button type="button" id="kx-reset">Reset name</button>
+        </div>
+        <p id="kx-message" role="status">Ready to configure.</p>
+      </section>
+      <section class="kx-panel kx-stack">
+        <h3>Semantic states</h3>
+        <div class="kx-notice kx-success">Success · Theme applied</div>
+        <div class="kx-notice kx-info">Info · Semantic tokens</div>
+        <div class="kx-notice kx-warning">Warning · Review changes</div>
+        <div class="kx-notice kx-danger">Danger · Destructive action</div>
+      </section>
+    </div>
+    <section class="kx-panel kx-stack">
+      <h3>Use the theme anywhere</h3>
+      <pre id="kx-code"></pre>
+    </section>
+  </section>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

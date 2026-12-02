@@ -1,0 +1,36 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>Custom Theme</h1>
+      <p>Register an inherited brand theme with editable accents.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <section class="kx-panel kx-stack">
+    <div class="kx-row">
+      <div>
+        <h2>Inherited brand theme</h2>
+        <p>Change the accent while retaining the base theme's semantic tokens.</p>
+      </div>
+      <label for="kx-accent">Brand accent<input id="kx-accent" type="color" value="#526bd6"></label>
+      <button type="button" id="kx-register" class="kx-primary">Register brand</button>
+    </div>
+    <div class="kx-gradient"></div>
+    <div class="kx-notice kx-info">Inherited surface and status tokens</div>
+    <pre id="kx-definition"></pre>
+  </section>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

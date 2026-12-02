@@ -1,0 +1,48 @@
+<main class="kx-shell">
+  <header class="kx-header">
+    <div>
+      <p class="kx-kicker">Kireix / 01 — Theme engine</p>
+      <h1>Component States</h1>
+      <p>Inspect interactive controls, semantic notices and focus.</p>
+    </div>
+    <div class="kx-toolbar">
+      <label for="kx-theme">Theme
+        <select id="kx-theme"></select>
+      </label>
+      <label for="kx-mode">Appearance
+        <select id="kx-mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="kx-grid">
+    <section class="kx-panel kx-stack">
+      <h2>Controls</h2>
+      <button class="kx-primary" type="button" id="kx-primary">Primary action</button>
+      <button type="button" id="kx-secondary">Secondary action</button>
+      <button type="button" disabled>Disabled action</button>
+      <label for="kx-input">Text input<input id="kx-input" placeholder="Type here"></label>
+      <p id="kx-result" role="status">Try keyboard Tab navigation.</p>
+    </section>
+    <section class="kx-panel kx-stack">
+      <h2>Semantic messages</h2>
+      <div class="kx-notice kx-success">Success · Saved changes</div>
+      <div class="kx-notice kx-warning">Warning · Check your selection</div>
+      <div class="kx-notice kx-danger">Danger · Action unavailable</div>
+      <div class="kx-notice kx-info">Info · New theme ready</div>
+      <div class="kx-gradient"></div>
+    </section>
+    <section class="kx-panel kx-stack">
+      <h2>Surface hierarchy</h2>
+      <div class="kx-surface kx-subtle">Subtle surface</div>
+      <div class="kx-surface kx-muted-surface">Muted surface</div>
+      <div class="kx-surface kx-elevated">Elevated surface</div>
+      <p>These use the same semantic tokens as every other example.</p>
+    </section>
+  </div>
+  <footer class="kx-footer">
+    <p id="kx-status" role="status" aria-live="polite">Loading theme engine…</p>
+  </footer>
+</main>

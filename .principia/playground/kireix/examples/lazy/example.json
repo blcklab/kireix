@@ -1,0 +1,8 @@
+{
+  "description": "Observe allowlisted asynchronous registration and deduplication.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

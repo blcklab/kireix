@@ -1,0 +1,8 @@
+{
+  "description": "Read real CSS variables and generated declarations.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

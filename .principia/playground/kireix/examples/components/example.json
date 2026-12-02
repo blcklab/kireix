@@ -1,0 +1,8 @@
+{
+  "description": "Inspect interactive controls, semantic notices and focus.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}
