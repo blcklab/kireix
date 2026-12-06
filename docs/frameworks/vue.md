@@ -1,94 +1,54 @@
-# Vue 3 Integration
+# Vue
 
-Kireix does not require a Vue adapter. A small composable keeps integration explicit and tree-shakable.
-
-```ts
-// src/composables/useKireix.ts
-import { onScopeDispose, readonly, shallowRef } from 'vue'
-import {
-  createKireix,
-  createThemeRegistry,
-  type KireixMode,
-  type KireixSnapshot,
-} from '@blcklab/kireix/core'
-import { premiumThemePlugin } from '@blcklab/kireix/presets'
-import { createLocalStoragePreferenceAdapter } from '@blcklab/kireix/persistence'
-
-const registry = createThemeRegistry()
-registry.register(premiumThemePlugin)
-
-const preferences = createLocalStoragePreferenceAdapter({
-  key: 'my-app.theme',
-})
-
-let shared:
-  | ReturnType<typeof createKireix>
-  | undefined
-
-export function useKireix() {
-  const saved = preferences.read()
-
-  shared ||= createKireix({
-    registry,
-    theme: saved.theme || 'kireix',
-    mode: saved.mode || 'system',
-  })
-
-  const snapshot = shallowRef<KireixSnapshot>(shared.getSnapshot())
-
-  const stop = shared.subscribe((value) => {
-    snapshot.value = value
-    preferences.write({
-      theme: value.theme.id,
-      mode: value.mode,
-    })
-  })
-
-  onScopeDispose(stop)
-
-  return {
-    snapshot: readonly(snapshot),
-    setTheme: (id: string) => shared!.setTheme(id),
-    setMode: (mode: KireixMode) => shared!.setMode(mode),
-  }
-}
-```
-
-Use it from a component:
+Put the theme controls in your app shell so one controller owns the page theme. Create it in `onMounted()` to apply it in the browser.
 
 ```vue
 <script setup lang="ts">
-import { KIREIX_PREMIUM_THEME_IDS } from '@blcklab/kireix/catalog'
-import { useKireix } from '@/composables/useKireix'
+import { onMounted, onUnmounted, ref } from 'vue'
+import {
+  createKireix,
+  createThemeRegistry,
+  premiumThemePlugin,
+  type KireixController,
+  type KireixMode,
+} from '@blcklab/kireix'
 
-const { snapshot, setTheme, setMode } = useKireix()
+const modes = ['system', 'light', 'dark'] as const
+const mode = ref<KireixMode>()
+let controller: KireixController | undefined
+
+onMounted(() => {
+  const registry = createThemeRegistry()
+  registry.register(premiumThemePlugin)
+
+  controller = createKireix({ registry, theme: 'kireix-aurora', clearOnDestroy: true })
+  controller.subscribe((snapshot) => {
+    mode.value = snapshot.mode
+  })
+  controller.apply()
+})
+
+onUnmounted(() => controller?.destroy())
+
+function changeMode(value: KireixMode) {
+  controller?.setMode(value)
+}
 </script>
 
 <template>
-  <select
-    :value="snapshot.theme.id"
-    @change="setTheme(($event.target as HTMLSelectElement).value)"
-  >
-    <option v-for="id in KIREIX_PREMIUM_THEME_IDS" :key="id" :value="id">
-      {{ id }}
-    </option>
-  </select>
-
-  <select
-    :value="snapshot.mode"
-    @change="setMode(($event.target as HTMLSelectElement).value as 'system' | 'light' | 'dark')"
-  >
-    <option value="system">System</option>
-    <option value="light">Light</option>
-    <option value="dark">Dark</option>
-  </select>
+  <div role="group" aria-label="Color mode">
+    <button
+      v-for="value in modes"
+      :key="value"
+      type="button"
+      :disabled="mode === undefined"
+      :aria-pressed="mode === value"
+      @click="changeMode(value)"
+    >
+      {{ value }}
+    </button>
+  </div>
 </template>
 ```
 
-## Application lifetime
-
-For a single global controller, create it in an application service or plugin and destroy it when the application is unmounted. Component subscriptions should be disposed independently as shown above.
-
-## SSR
-
-Do not depend on `document` during server setup. Use the SSR helpers to render initial variables, then create or apply the controller on the client. See [Server rendering](../ssr.md).
+Use the [CSS variables](../design-tokens.md) in global or scoped styles. To apply the theme before Vue mounts on a server-rendered page, use the [SSR helpers](../ssr.md).

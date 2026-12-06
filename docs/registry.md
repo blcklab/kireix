@@ -1,10 +1,8 @@
 # Registry
 
-The registry is the source of truth for themes and plugins. It validates input, resolves inheritance, protects ownership, and provides safe fallback behavior.
+The registry holds resolved themes and knows which plugin owns each one. Register a plugin that provides the fallback before applying themes. `premiumThemePlugin` provides the default fallback, `kireix`.
 
-## Create and populate a registry
-
-```ts
+```js
 import { createThemeRegistry } from '@blcklab/kireix/core'
 import { premiumThemePlugin } from '@blcklab/kireix/presets'
 
@@ -12,96 +10,25 @@ const registry = createThemeRegistry()
 registry.register(premiumThemePlugin)
 ```
 
-A registry starts empty. Register the plugin that owns its fallback theme before calling `resolve()`, creating an active controller, or rendering SSR styles.
+To choose a different default, pass `{ fallbackTheme: 'acme-brand' }` to `createThemeRegistry()` and register a plugin that provides that ID.
 
-## Custom fallback
+## Look up themes
 
-```ts
-const registry = createThemeRegistry({
-  fallbackTheme: 'acme-brand',
-})
+| Call | Result |
+| --- | --- |
+| `get(id)` | The exact registered theme or `undefined` |
+| `has(id)` | Whether the ID is registered |
+| `list()` | All registered themes |
+| `resolve(id)` | The requested theme or the fallback |
+| `resolveDetailed(id)` | The resolved theme, requested and resolved IDs, `fallbackUsed`, and a reason |
+| `ensure(id)` | The registered theme, a theme loaded on demand, or `undefined` |
 
-registry.register(acmeThemePlugin)
-```
+Resolution reasons are `requested`, `default` (no ID supplied), and `missing`. Use [lazy loading](./lazy-loading.md) when themes should be added on demand.
 
-## Read themes
+## Manage plugins
 
-```ts
-registry.has('kireix-aurora')
-registry.get('kireix-aurora')
-registry.list()
-```
+`listPlugins()` lists each plugin's ID, version, and theme IDs. `getThemeSource(id)` returns the ID and version of the plugin that owns a theme.
 
-`get()` returns `undefined` when the ID is not registered. `list()` returns all resolved themes.
+Use `register(updatedPlugin, { replace: true })` to replace a plugin with the same ID. The registry rebuilds inherited themes and only applies the replacement if the resulting set is valid. `unregister(pluginId)` can remove a plugin if the fallback and any parent themes still needed by other plugins remain available.
 
-## Resolve with fallback
-
-```ts
-const theme = registry.resolve('unknown-theme')
-```
-
-`resolve()` returns the fallback theme when the requested ID is missing. Use detailed resolution when the application needs diagnostics:
-
-```ts
-const result = registry.resolveDetailed('unknown-theme')
-
-result.requestedId   // 'unknown-theme'
-result.resolvedId    // 'kireix'
-result.fallbackUsed  // true
-result.reason        // 'missing'
-result.theme         // resolved fallback theme
-```
-
-Possible reasons are `requested`, `default`, and `missing`.
-
-## Inspect ownership
-
-```ts
-registry.getThemeSource('kireix-aurora')
-// { pluginId: '@blcklab/kireix-presets', pluginVersion: '1.0.0' }
-
-registry.listPlugins()
-```
-
-Ownership prevents one plugin from replacing theme IDs owned by another plugin.
-
-## Replace a plugin
-
-Trusted development tools or host applications may replace a plugin with the same plugin ID:
-
-```ts
-registry.register(updatedPlugin, { replace: true })
-```
-
-The registry recomputes descendants from their original definitions. If the replacement creates an invalid graph or removes a required parent, the operation fails and the previous registry remains unchanged.
-
-## Unregister a plugin
-
-```ts
-const removed = registry.unregister('@acme/kireix-theme-brand')
-```
-
-Unregistration fails when:
-
-- The plugin owns the configured fallback theme.
-- Removing it would leave another theme with an unknown parent.
-
-## Subscribe to changes
-
-```ts
-const stop = registry.subscribe(() => {
-  console.log(registry.list())
-})
-
-stop()
-```
-
-Listener failures are isolated. Provide `onListenerError` to centralize reporting:
-
-```ts
-const registry = createThemeRegistry({
-  onListenerError(error, context) {
-    reportError(error, context)
-  },
-})
-```
+Call `subscribe(listener)` to hear about successful registry changes. It returns an unsubscribe function. Pass `onListenerError` when creating a registry to report errors from listeners.

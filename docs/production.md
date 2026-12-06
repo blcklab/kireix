@@ -1,96 +1,19 @@
-# Production Guide
+# Production setup
 
-## Recommended initialization order
+## Themes and preferences
 
-1. Create one registry for the application scope.
-2. Register the plugin that owns the fallback theme.
-3. Register trusted product or partner plugins.
-4. Register explicit lazy-loader allowlists.
-5. Restore validated preferences.
-6. Create one controller per independently themed root.
-7. Apply the controller before rendering theme-dependent UI.
-8. Destroy controllers and subscriptions with their owning application scope.
+Register the fallback before applying any theme. Create one controller for each independently themed element and use its snapshot as the source of truth for the current selection.
 
-```ts
-const registry = createThemeRegistry()
-registry.register(premiumThemePlugin)
-registry.register(acmeThemePlugin)
-registry.registerLoader(['partner-theme'], () => import('@partner/kireix-theme'))
+Store the theme ID and mode with the [persistence adapter](./persistence.md). For IDs that come from account settings or URLs, use `registry.resolveDetailed()` to find out when the registry fell back. Register [lazy loaders](./lazy-loading.md) with import paths you control.
 
-const saved = preferences.read()
-const kireix = createKireix({
-  registry,
-  theme: saved.theme || 'kireix',
-  mode: saved.mode || 'system',
-})
+## First paint and cleanup
 
-kireix.apply()
-```
+For server-rendered pages, use the same initial theme settings on the server and client. [Server rendering](./ssr.md) shows how to apply the preferred appearance before hydration.
 
-## Keep one source of truth
+Destroy the controller when its layout or app unmounts. If your app tracks errors, pass `onListenerError` to the registry or controller to report subscriber failures.
 
-Use the controller snapshot as application state. Avoid maintaining a second unsynchronized `isDark` or active-theme state.
+## Check both appearances
 
-## Persist stable values only
+Test text and accent contrast on the actual surfaces your app uses. Check that keyboard focus is visible and that hover, selected, disabled, and error states are clear. If you use your own syntax highlighting, check its contrast against the theme's code background.
 
-Store theme IDs and mode values, not complete theme objects or CSS text. Resolve saved IDs against the trusted registry each time the application starts.
-
-## Use fallback diagnostics
-
-When a theme comes from a URL, account setting, or remote configuration, use `resolveDetailed()` and record fallback use. This makes stale or misspelled IDs observable without breaking the interface.
-
-## Load code from allowlists
-
-Theme IDs may come from user preferences. Import paths may not. Keep dynamic imports in an application-owned map and register them explicitly.
-
-## Match SSR and client configuration
-
-Use the same:
-
-- Resolved initial theme.
-- Mode behavior.
-- CSS variable prefix.
-- Data-attribute setting.
-- Dark class.
-- Native `color-scheme` setting.
-
-A mismatch may cause a visible repaint during hydration.
-
-## Accessibility checks
-
-Kireix presets are designed around semantic contrast, but application composition still matters. Verify:
-
-- Primary, secondary, muted, and subtle text on every surface used by the product.
-- Accent and `onAccent` combinations.
-- Focus indicators against surrounding backgrounds.
-- Semantic state foregrounds and soft backgrounds.
-- Disabled, selected, hover, and pressed states.
-- Code syntax colors supplied by the host's highlighter.
-
-## Error reporting
-
-Listener errors are isolated so one integration cannot interrupt other subscribers. Connect `onListenerError` to the application's monitoring system:
-
-```ts
-const report = (error: unknown, context: KireixErrorContext) => {
-  monitoring.captureException(error, { extra: context })
-}
-
-const registry = createThemeRegistry({ onListenerError: report })
-const kireix = createKireix({ registry, onListenerError: report })
-```
-
-## Bundle discipline
-
-Use subpath imports for narrow consumers:
-
-```ts
-import { createThemeRegistry } from '@blcklab/kireix/core'
-import { premiumThemePlugin } from '@blcklab/kireix/presets'
-```
-
-Applications that do not use premium definitions should not import the root or presets entry.
-
-## Release compatibility
-
-Pin or range Kireix according to the application's dependency policy. Plugin API version 1 remains stable across compatible Kireix 1.x releases. Review the changelog before major upgrades.
+See [package entry points](./package-exports.md) for smaller imports and [troubleshooting](./troubleshooting.md) for common setup errors.

@@ -1,8 +1,21 @@
+<p align="center">
+ <img
+  src="https://cdn.jsdelivr.net/gh/blcklab/kireix@master/docs/logo.png"
+  alt="Kireix logo"
+  width="110"
+/>
+</p>
+
 # Kireix
 
-Kireix is a production-ready, framework-agnostic theme engine for applications, documentation sites, component libraries, and static websites.
+<p align="left">
+  <img src="https://img.shields.io/npm/v/@blcklab/kireix?style=flat-square" alt="npm version" />
+  <img src="https://img.shields.io/npm/dm/@blcklab/kireix?style=flat-square" alt="downloads" />
+  <img src="https://github.com/blcklab/kireix/actions/workflows/test.yml/badge.svg?style=flat-square" alt="tests" />
+  <img src="https://img.shields.io/github/license/blcklab/kireix?style=flat-square" alt="license" />
+</p>
 
-It provides a validated theme registry, semantic CSS variables, light and dark appearances, safe lazy loading, persistence helpers, and SSR utilities with zero runtime dependencies.
+Kireix gives your site light and dark themes through CSS variables. Pick one of 12 built-in themes or make your own. It works with plain JavaScript, Vue, and React and has zero runtime dependencies.
 
 ## Install
 
@@ -10,90 +23,34 @@ It provides a validated theme registry, semantic CSS variables, light and dark a
 npm install @blcklab/kireix
 ```
 
-## Quick start
+## Apply a theme
 
-```ts
-import {
-  createKireix,
-  createThemeRegistry,
-  premiumThemePlugin,
-} from '@blcklab/kireix'
+```js
+import { createKireix, createThemeRegistry, premiumThemePlugin } from '@blcklab/kireix'
 
 const registry = createThemeRegistry()
 registry.register(premiumThemePlugin)
 
-const kireix = createKireix({
-  registry,
-  target: document.documentElement,
-  theme: 'kireix-aurora',
-  mode: 'system',
-})
-
+const kireix = createKireix({ registry, theme: 'kireix-aurora', mode: 'system' })
 kireix.apply()
 ```
 
-Use the generated semantic variables from any CSS system:
+Kireix sets variables on `<html>`. Use them in your CSS so the page follows the active theme.
 
 ```css
 body {
-  color: var(--kireix-text);
   background: var(--kireix-canvas);
+  color: var(--kireix-text);
   font-family: var(--kireix-font-sans);
 }
-
-.button {
-  color: var(--kireix-on-accent);
-  background: var(--kireix-accent);
-  border-radius: var(--kireix-radius-control);
-}
 ```
 
-## Highlights
+## Read more
 
-- Zero runtime dependencies.
-- Framework-agnostic and SSR-safe.
-- ESM, CommonJS, and TypeScript declarations.
-- Transactional plugin registration and inheritance validation.
-- Safe plugin ownership, replacement, and unregistration.
-- Allowlisted lazy loading with concurrent-load deduplication.
-- Race-safe theme changes and reactive system appearance.
-- Semantic CSS variables and native `color-scheme` support.
-- Optional no-flash SSR and local-storage helpers.
-- Twelve coordinated premium themes.
-
-## Documentation
-
-Read the complete production documentation in [`/docs`](./docs/index.md):
-
-- [Getting started](./docs/getting-started.md)
-- [Core concepts](./docs/core-concepts.md)
-- [Themes and presets](./docs/themes.md)
-- [Design tokens](./docs/design-tokens.md)
-- [Vue integration](./docs/frameworks/vue.md)
-- [React integration](./docs/frameworks/react.md)
-- [SSR and no-flash setup](./docs/ssr.md)
-- [Plugins and lazy loading](./docs/plugins.md)
-- [API reference](./docs/api-reference.md)
-- [Production guide](./docs/production.md)
-
-## Package entry points
-
-```text
-@blcklab/kireix
-@blcklab/kireix/core
-@blcklab/kireix/catalog
-@blcklab/kireix/presets
-@blcklab/kireix/ssr
-@blcklab/kireix/persistence
-```
-
-Use direct subpath imports when a consumer needs only part of the package:
-
-```ts
-import { createThemeRegistry } from '@blcklab/kireix/core'
-import { premiumThemePlugin } from '@blcklab/kireix/presets'
-```
+- Apply your first theme and switch it at runtime. [Getting started](https://github.com/blcklab/kireix/blob/master/docs/getting-started.md)
+- Try the presets, tokens, and scoped themes. [Playground](https://github.com/blcklab/kireix/blob/master/docs/PRINCIPIA_PLAYGROUND.md)
+- Find framework guides, server rendering, and the API. [Documentation](https://github.com/blcklab/kireix/blob/master/docs/index.md)
 
 ## License
 
-MIT
+[MIT](https://github.com/blcklab/kireix/blob/master/LICENSE)

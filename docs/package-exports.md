@@ -1,80 +1,24 @@
-# Package Entry Points
+# Package entry points
 
-Kireix provides explicit exports so applications can import only the capabilities they use.
+Use the root package when you're getting started. Use a subpath when you only need one part of Kireix.
 
-## Main package
+| Import | Includes |
+| --- | --- |
+| `@blcklab/kireix` | All public APIs |
+| `@blcklab/kireix/core` | Registry, controller, DOM helpers, and types |
+| `@blcklab/kireix/catalog` | Preset IDs and their TypeScript type |
+| `@blcklab/kireix/presets` | The preset plugin and individual theme definitions |
+| `@blcklab/kireix/ssr` | Server-rendered CSS and the pre-hydration script |
+| `@blcklab/kireix/persistence` | The local storage adapter and its default key |
 
-```ts
-import {
-  createKireix,
-  createThemeRegistry,
-  premiumThemePlugin,
-} from '@blcklab/kireix'
+For example, you can use the registry and presets on their own.
+
+```js
+import { createThemeRegistry } from '@blcklab/kireix/core'
+import { premiumThemePlugin } from '@blcklab/kireix/presets'
+
+const registry = createThemeRegistry()
+registry.register(premiumThemePlugin)
 ```
 
-The root includes core APIs, premium definitions, the catalog, SSR helpers, and persistence helpers. It is the easiest starting point.
-
-## Core
-
-```ts
-import {
-  applyTheme,
-  clearTheme,
-  createKireix,
-  createThemeRegistry,
-  defineTheme,
-  defineThemePlugin,
-} from '@blcklab/kireix/core'
-```
-
-Use `core` for the registry, controller, DOM helpers, and public types without importing premium presets.
-
-## Catalog
-
-```ts
-import {
-  KIREIX_PREMIUM_THEME_IDS,
-  type KireixPremiumThemeId,
-} from '@blcklab/kireix/catalog'
-```
-
-The catalog contains IDs and types only. It is appropriate for selectors, validation, and metadata-driven UIs that load definitions elsewhere.
-
-## Presets
-
-```ts
-import {
-  premiumThemePlugin,
-  premiumThemes,
-} from '@blcklab/kireix/presets'
-```
-
-This entry contains the premium theme definitions.
-
-## SSR
-
-```ts
-import {
-  createThemeBootstrapScript,
-  createThemeStyle,
-} from '@blcklab/kireix/ssr'
-```
-
-## Persistence
-
-```ts
-import {
-  createLocalStoragePreferenceAdapter,
-  DEFAULT_KIREIX_STORAGE_KEY,
-} from '@blcklab/kireix/persistence'
-```
-
-## Module formats
-
-Every public entry supports:
-
-- ESM imports.
-- CommonJS `require()`.
-- TypeScript declarations for both resolution modes.
-
-The package declares `sideEffects: false`, allowing bundlers to remove unused exports. Prefer direct subpath imports when bundle boundaries matter.
+All six entry points support ESM, CommonJS, and TypeScript. See the [API reference](./api-reference.md) for individual exports.

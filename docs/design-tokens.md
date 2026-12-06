@@ -1,27 +1,22 @@
-# Design Tokens
+# CSS variables
 
-Kireix exposes semantic CSS variables rather than component-specific styles. This keeps the engine compatible with plain CSS, CSS Modules, Tailwind, Vue scoped styles, React styling systems, and custom design systems.
-
-## Variable prefix
-
-The default prefix is `kireix`:
+Kireix uses the same variable names for each theme and appearance. Build your styles around those names so changing the theme updates the whole page.
 
 ```css
---kireix-canvas
---kireix-text
---kireix-accent
+.card {
+  background: var(--kireix-surface);
+  color: var(--kireix-text);
+  border: 1px solid var(--kireix-border);
+  border-radius: var(--kireix-radius-panel);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--kireix-focus);
+  outline-offset: 2px;
+}
 ```
 
-Use a custom prefix when multiple token systems share a page:
-
-```ts
-const kireix = createKireix({
-  registry,
-  prefix: 'acme',
-})
-```
-
-The variables become `--acme-canvas`, `--acme-text`, and so on.
+The default prefix is `kireix`. Pass `prefix: 'acme'` to `createKireix()` to use names such as `--acme-text`. Update your CSS to use the same prefix.
 
 ## Token reference
 
@@ -108,26 +103,10 @@ The variables become `--acme-canvas`, `--acme-text`, and so on.
 | `--kireix-header-shadow` | Sticky header separation |
 | `--kireix-table-shadow` | Table or data-surface elevation |
 
-## Recommended CSS patterns
+To use the three-color navigation token in CSS, pass it to a gradient.
 
 ```css
-.focusable:focus-visible {
-  outline: 2px solid var(--kireix-focus);
-  outline-offset: 2px;
-}
-
-.notice-success {
-  color: var(--kireix-success);
-  background: var(--kireix-success-soft);
-  border: 1px solid color-mix(in srgb, var(--kireix-success) 30%, transparent);
-}
-
 .navigation-active {
-  background-image: linear-gradient(
-    135deg,
-    var(--kireix-navigation-gradient)
-  );
+  background-image: linear-gradient(135deg, var(--kireix-navigation-gradient));
 }
 ```
-
-`color-mix()` is optional and depends on the application's browser support policy. The Kireix variables themselves do not require it.

@@ -1,22 +1,5 @@
-# Security Policy
+# Security policy
 
-## Trust model
+To report a vulnerability, open a private advisory with steps to reproduce it and the affected Kireix version. [Report a vulnerability](https://github.com/blcklab/kireix/security/advisories/new)
 
-Kireix theme plugins are executable JavaScript and must be installed or allowlisted by the trusted application host.
-
-Untrusted configuration may select an already registered theme ID. It must never provide:
-
-- A JavaScript URL
-- A package name to import dynamically
-- Arbitrary CSS or HTML
-- A loader function
-
-Kireix does not turn theme IDs into import paths.
-
-## Reporting
-
-Report security issues privately through the repository security advisory feature rather than opening a public issue.
-
-## Scope
-
-Kireix validates plugin structure and controls registry mutation. It does not sanitize arbitrary values stored in host-specific `extensions`; hosts must treat extension data according to their own trust boundary.
+Kireix plugins run as JavaScript. Use trusted packages and let user preferences select a theme ID from your app's registry. See [Plugin security](https://github.com/blcklab/kireix/blob/master/docs/security.md) for guidance on theme values, extensions, and server rendering.

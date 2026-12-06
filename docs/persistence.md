@@ -1,77 +1,29 @@
-# Persistence
+# Save user preferences
 
-Kireix provides a small local-storage adapter for persisting a theme ID and mode. It is optional and imported from a dedicated entry point.
+Use the local storage adapter to remember a theme ID and mode between visits. Start with a registry that already has your themes registered.
 
-## Create an adapter
-
-```ts
-import {
-  createLocalStoragePreferenceAdapter,
-  DEFAULT_KIREIX_STORAGE_KEY,
-} from '@blcklab/kireix/persistence'
+```js
+import { createKireix } from '@blcklab/kireix/core'
+import { createLocalStoragePreferenceAdapter } from '@blcklab/kireix/persistence'
 
 const preferences = createLocalStoragePreferenceAdapter()
-```
-
-The default key is `kireix.preferences`.
-
-## Restore preferences
-
-```ts
 const saved = preferences.read()
 
 const kireix = createKireix({
   registry,
-  theme: saved.theme || 'kireix',
-  mode: saved.mode || 'system',
+  theme: saved.theme,
+  mode: saved.mode ?? 'system',
 })
 
 kireix.apply()
-```
 
-Unknown but syntactically valid theme IDs are allowed in storage and will resolve through the registry fallback unless a matching lazy loader is used by `setTheme()`.
-
-## Persist changes
-
-```ts
 const stop = kireix.subscribe(({ theme, mode }) => {
-  preferences.write({
-    theme: theme.id,
-    mode,
-  })
+  preferences.write({ theme: theme.id, mode })
 })
 ```
 
-## Clear preferences
+For a saved theme that loads on demand, register its loader and use `await kireix.setTheme(saved.theme)` when a saved ID exists. Do this before subscribing so you save the resolved selection.
 
-```ts
-preferences.clear()
-```
+The default key is `kireix.preferences`. Set `key` to use a different name and pass the same key as `storageKey` to the [SSR bootstrap](./ssr.md). To use another storage backend, pass a `storage` object with `getItem`, `setItem`, and `removeItem` methods.
 
-## Custom key
-
-```ts
-const preferences = createLocalStoragePreferenceAdapter({
-  key: 'acme.theme-preferences',
-})
-```
-
-Use the same key in the SSR bootstrap helper when it should restore the saved mode before hydration.
-
-## Custom storage
-
-```ts
-const memoryStorage = new Map<string, string>()
-
-const preferences = createLocalStoragePreferenceAdapter({
-  storage: {
-    getItem: (key) => memoryStorage.get(key) ?? null,
-    setItem: (key, value) => memoryStorage.set(key, value),
-    removeItem: (key) => memoryStorage.delete(key),
-  },
-})
-```
-
-## Failure behavior
-
-The adapter fails softly when storage is absent, blocked, malformed, full, or unavailable during SSR. `read()` returns an empty object and write/clear operations become safe no-ops.
+`read()` returns an empty object when no preferences can be read and skips invalid fields. `preferences.clear()` forgets the saved selection. Call `stop()` to stop saving changes, or destroy the controller when the owning app unmounts.

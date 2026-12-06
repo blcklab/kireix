@@ -1,58 +1,24 @@
-# Kireix Plugin Authoring
+# Kireix plugin authoring
 
-Kireix 1.x uses plugin API version 1. This file contains the portable contract shipped with the npm package. The repository also includes the expanded guides in [`docs/plugins.md`](./docs/plugins.md), [`docs/themes.md`](./docs/themes.md), and [`docs/versioning.md`](./docs/versioning.md).
+Kireix 1.x uses plugin API version 1. Export a plugin from your package so an app can register it.
 
-## Plugin contract
-
-```ts
+```js
 import { defineThemePlugin } from '@blcklab/kireix/core'
 
 export default defineThemePlugin({
   apiVersion: 1,
   id: '@acme/kireix-theme-brand',
   version: '1.0.0',
-  themes: [],
+  themes: [{ id: 'acme-brand', label: 'Acme Brand', extends: 'kireix' }],
 })
 ```
 
-Plugin IDs use npm-style lowercase names. Versions use semantic versioning. Theme IDs use lowercase letters, numbers, and hyphens.
+Register the plugin that provides the parent theme first. A plugin can also declare its own parents in any order. Standalone themes need all tokens and a three-color navigation gradient for both appearances.
 
-## Inheritance
+Use lowercase npm-style plugin IDs and semantic versions. Theme IDs use lowercase letters, digits, and hyphens and start with a letter or digit. Keep published IDs stable across compatible releases.
 
-A theme can extend any theme present in the final registry graph, including a parent declared later in the same plugin.
+Store serializable app metadata in `light.extensions` or `dark.extensions`. Kireix passes it through for your app to use and validate.
 
-```ts
-{
-  themes: [
-    { id: 'brand-soft', label: 'Brand Soft', extends: 'brand-base' },
-    { id: 'brand-base', label: 'Brand Base', extends: 'kireix' },
-  ],
-}
-```
+For lazy loading, register a trusted import with `registry.registerLoader(['acme-brand'], load)`. The imported plugin must provide every listed ID.
 
-Cycles, unknown parents, incomplete standalone themes, duplicate IDs, and ownership conflicts are rejected transactionally.
-
-## Extensions
-
-`light.extensions` and `dark.extensions` may contain serializable host metadata. Kireix preserves these values but does not interpret or sanitize them. Do not store functions, DOM nodes, class instances, or secrets.
-
-## Lazy loading
-
-```ts
-registry.registerLoader(
-  ['brand-base', 'brand-soft'],
-  () => import('@acme/kireix-theme-brand'),
-)
-```
-
-The plugin must declare every promised ID. Import paths must remain controlled by the trusted application host.
-
-## Compatibility
-
-Within plugin API version 1:
-
-- Add themes in minor releases.
-- Fix unintended color or metadata issues in patch releases.
-- Avoid renaming or removing published theme IDs.
-- Use a new theme ID for a materially different visual identity.
-- Test both appearances, focus visibility, semantic states, and text contrast.
+See the [plugin guide](https://github.com/blcklab/kireix/blob/master/docs/plugins.md) for a working brand theme and [compatibility](https://github.com/blcklab/kireix/blob/master/docs/versioning.md) for release guidance.

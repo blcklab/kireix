@@ -1,51 +1,30 @@
-# Vanilla JavaScript Integration
+# Plain JavaScript
 
-```ts
-import {
-  createKireix,
-  createThemeRegistry,
-} from '@blcklab/kireix/core'
-import { premiumThemePlugin } from '@blcklab/kireix/presets'
-import { createLocalStoragePreferenceAdapter } from '@blcklab/kireix/persistence'
+Create the controller in your browser entry point. The default target is `<html>`. Use the [CSS variables](../design-tokens.md) in your styles.
+
+```html
+<button type="button" id="dark-mode">Dark</button>
+<button type="button" id="system-mode">System</button>
+```
+
+```js
+import { createKireix, createThemeRegistry, premiumThemePlugin } from '@blcklab/kireix'
 
 const registry = createThemeRegistry()
 registry.register(premiumThemePlugin)
 
-const preferences = createLocalStoragePreferenceAdapter({
-  key: 'my-app.theme',
-})
-const saved = preferences.read()
-
-const kireix = createKireix({
-  registry,
-  target: document.documentElement,
-  theme: saved.theme || 'kireix',
-  mode: saved.mode || 'system',
-  clearOnDestroy: true,
-})
-
+const kireix = createKireix({ registry, theme: 'kireix-aurora', mode: 'system' })
 kireix.apply()
 
-const themeSelect = document.querySelector('#theme')
-const modeSelect = document.querySelector('#mode')
-
-themeSelect?.addEventListener('change', async (event) => {
-  const select = event.currentTarget as HTMLSelectElement
-  await kireix.setTheme(select.value)
+document.getElementById('dark-mode').addEventListener('click', () => {
+  kireix.setMode('dark')
 })
 
-modeSelect?.addEventListener('change', (event) => {
-  const select = event.currentTarget as HTMLSelectElement
-  kireix.setMode(select.value as 'system' | 'light' | 'dark')
+document.getElementById('system-mode').addEventListener('click', () => {
+  kireix.setMode('system')
 })
-
-const stopPersistence = kireix.subscribe(({ theme, mode }) => {
-  preferences.write({ theme: theme.id, mode })
-})
-
-window.addEventListener('pagehide', () => {
-  stopPersistence()
-  kireix.destroy()
-}, { once: true })
 ```
 
+If the controller belongs to a view that your app later removes, clean up its event handlers and call `kireix.destroy()` when the view is removed. To keep the selected mode between visits, see [persistence](../persistence.md).
+
+For a full HTML page using the local build, see the [vanilla example](../../examples/vanilla/index.html).

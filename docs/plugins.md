@@ -1,39 +1,8 @@
-# Plugins
+# Write a theme plugin
 
-Kireix plugin API version 1 is the stable contract for distributing themes.
+A plugin bundles one or more themes that you can register in any Kireix app. The simplest way to make one is to extend a preset and change a few [tokens](./design-tokens.md).
 
-## Plugin shape
-
-```ts
-import { defineThemePlugin } from '@blcklab/kireix/core'
-
-export default defineThemePlugin({
-  apiVersion: 1,
-  id: '@acme/kireix-theme-brand',
-  version: '1.0.0',
-  themes: [],
-})
-```
-
-`defineThemePlugin()` is an identity helper that preserves precise TypeScript inference. Runtime validation happens when the plugin is registered.
-
-## Naming rules
-
-Plugin IDs use npm-style lowercase names. Valid examples:
-
-```text
-acme-theme
-@acme/kireix-theme-brand
-```
-
-Versions must be valid semantic versions such as `1.0.0`, `1.2.0-beta.1`, or `1.2.0+build.4`.
-
-Theme IDs use lowercase letters, numbers, and hyphens.
-
-## Author a theme package
-
-```ts
-// src/index.ts
+```js
 import { defineThemePlugin } from '@blcklab/kireix/core'
 
 export default defineThemePlugin({
@@ -46,56 +15,35 @@ export default defineThemePlugin({
       label: 'Acme Brand',
       extends: 'kireix',
       light: {
-        tokens: {
-          accent: '#2457d6',
-          accentHover: '#1944b2',
-        },
-        navigationGradient: ['#2457d6', '#6655d8', '#148aa0'],
+        tokens: { accent: '#2457d6', accentHover: '#1944b2', onAccent: '#fff' },
       },
       dark: {
-        tokens: {
-          accent: '#8faaff',
-          accentHover: '#aec0ff',
-        },
-        navigationGradient: ['#8faaff', '#c1a3ff', '#7ee1e8'],
+        tokens: { accent: '#8faaff', accentHover: '#aec0ff', onAccent: '#10182e' },
       },
     },
   ],
 })
 ```
 
-Consumers register the plugin after the parent plugin:
+Register the preset plugin before this one so Kireix can find the parent.
 
-```ts
+```js
+import { createThemeRegistry } from '@blcklab/kireix/core'
+import { premiumThemePlugin } from '@blcklab/kireix/presets'
+import brandPlugin from './brand-plugin.js'
+
+const registry = createThemeRegistry()
 registry.register(premiumThemePlugin)
-registry.register(acmeThemePlugin)
+registry.register(brandPlugin)
 ```
 
-A plugin may declare a parent after its child within the same `themes` array. The complete graph is resolved transactionally.
+## Plugin and theme rules
 
-## Compatibility policy for plugin authors
+- Use `apiVersion: 1` with Kireix 1.x. Give your plugin a lowercase npm-style ID and a semantic version.
+- Theme IDs start with a lowercase letter or digit. The rest can also contain hyphens. Keep published IDs stable so saved preferences keep working.
+- A theme can inherit from another theme in the same plugin, in any declaration order. A standalone theme needs every token and a three-color `navigationGradient` in both appearances.
+- A variant can carry serializable `extensions` such as a chart palette. Kireix merges inherited extension fields and leaves their interpretation to the app.
 
-Within API version 1:
+`defineThemePlugin()` preserves TypeScript inference. The registry validates the whole plugin at registration time, including parent IDs, cycles, and conflicts with other plugins.
 
-- Adding a new theme is normally a minor release.
-- Fixing an unintended color or metadata issue is normally a patch release.
-- Removing or renaming a published theme ID is a breaking change.
-- Reusing an existing theme ID for a materially different identity is discouraged.
-- Every release should verify light and dark appearances, state colors, focus visibility, and text contrast.
-
-## Extensions
-
-Use `extensions` for serializable host metadata:
-
-```ts
-extensions: {
-  syntaxTheme: 'acme-code-dark',
-  chartPalette: ['#8faaff', '#7ee1e8'],
-}
-```
-
-Kireix merges inherited extension records and leaves interpretation to the host application.
-
-## Trust boundary
-
-Plugins are JavaScript modules and therefore executable code. Install or lazy-load only trusted packages. Never transform untrusted configuration into an import path.
+For optional themes, see [lazy loading](./lazy-loading.md). Plugins run as JavaScript, so use trusted modules and follow the [security guide](./security.md).

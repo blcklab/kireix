@@ -1,190 +1,75 @@
-# API Reference
+# API reference
 
-## Constants
+All functions below are available from `@blcklab/kireix`. The [entry points page](./package-exports.md) lists the matching subpath imports.
 
-### `KIREIX_PLUGIN_API_VERSION`
+## Constants and definitions
 
-Current plugin contract version. The value is `1`.
-
-### `DEFAULT_KIREIX_THEME_ID`
-
-Default registry fallback ID. The value is `kireix`.
-
-### `DEFAULT_KIREIX_STORAGE_KEY`
-
-Default persistence key. The value is `kireix.preferences`.
-
-### `KIREIX_PREMIUM_THEME_IDS`
-
-Readonly tuple containing every built-in preset ID.
-
-## Definition helpers
-
-### `defineTheme(theme)`
-
-Identity helper for preserving exact TypeScript inference on a theme definition.
-
-### `defineThemePlugin(plugin)`
-
-Identity helper for preserving exact TypeScript inference on a plugin.
-
-### `isKireixThemeId(value)`
-
-Returns `true` when the value is a valid lowercase Kireix theme ID.
+| Export | Purpose |
+| --- | --- |
+| `KIREIX_PLUGIN_API_VERSION` | The current plugin API version (`1`). |
+| `DEFAULT_KIREIX_THEME_ID` | The default fallback ID (`kireix`). |
+| `DEFAULT_KIREIX_STORAGE_KEY` | The default preferences key (`kireix.preferences`). |
+| `KIREIX_PREMIUM_THEME_IDS` | A readonly tuple of the built-in theme IDs. |
+| `defineTheme(theme)` | Returns a theme definition while preserving its TypeScript type. |
+| `defineThemePlugin(plugin)` | Returns a plugin definition while preserving its TypeScript type. |
+| `isKireixThemeId(value)` | Checks whether a value has valid theme ID syntax. |
+| `premiumThemePlugin` | The ready-to-register plugin for the built-in themes. |
+| `premiumThemes` | The readonly list of built-in theme definitions. |
 
 ## Registry
 
-### `createThemeRegistry(options?)`
+`createThemeRegistry(options?)` returns a `KireixRegistry`. Pass `fallbackTheme` to choose the fallback ID or `onListenerError` to receive errors from subscribers.
 
-Creates a `KireixRegistry`.
-
-```ts
-const registry = createThemeRegistry({
-  fallbackTheme: 'kireix',
-  onListenerError(error, context) {},
-})
-```
-
-### `registry.register(plugin, options?)`
-
-Validates and registers a plugin transactionally. Use `{ replace: true }` only to replace a plugin with the same plugin ID.
-
-### `registry.unregister(pluginId)`
-
-Removes a plugin when doing so preserves a valid inheritance graph and does not remove the fallback. Returns whether a plugin was removed.
-
-### `registry.registerLoader(themeIds, load)`
-
-Registers one allowlisted lazy loader for one or more promised theme IDs.
-
-### `registry.ensure(id)`
-
-Returns a registered theme, loads its registered lazy plugin, or returns `undefined` when no valid theme or loader exists.
-
-### `registry.get(id)` / `registry.has(id)`
-
-Reads exact registration state without fallback.
-
-### `registry.list()`
-
-Returns all resolved themes.
-
-### `registry.listPlugins()`
-
-Returns plugin IDs, versions, and owned theme IDs.
-
-### `registry.getThemeSource(id)`
-
-Returns the plugin ID and version that owns a theme.
-
-### `registry.resolve(id?)`
-
-Returns the requested theme or the configured fallback.
-
-### `registry.resolveDetailed(id?)`
-
-Returns the theme plus fallback diagnostics.
-
-### `registry.subscribe(listener)`
-
-Subscribes to successful registry mutations and returns an unsubscribe function.
+| Method | Behavior |
+| --- | --- |
+| `register(plugin, options?)` | Validates and adds the plugin as a single operation. Use `{ replace: true }` to update an existing plugin with the same ID. |
+| `unregister(pluginId)` | Removes the plugin if the remaining themes and fallback are still valid. Returns whether a plugin was removed. |
+| `registerLoader(themeIds, load)` | Registers a loader for a list of theme IDs. |
+| `ensure(id)` | Looks up or loads a theme. Returns `undefined` if there is no matching theme or loader. |
+| `get(id)` / `has(id)` | Checks for an exact registered ID. |
+| `list()` | Lists resolved themes. |
+| `listPlugins()` | Lists plugin IDs, versions, and the theme IDs they own. |
+| `getThemeSource(id)` | Returns the ID and version of the plugin that owns the theme. |
+| `resolve(id?)` | Returns the requested theme or the fallback. |
+| `resolveDetailed(id?)` | Returns the resolution result with fallback details. |
+| `subscribe(listener)` | Watches successful registry changes. Returns an unsubscribe function. |
 
 ## Controller
 
-### `createKireix(options)`
+`createKireix(options)` takes a `registry` and the following optional settings.
 
-Creates a controller with these primary options:
+| Option | Default |
+| --- | --- |
+| `target` | Browser document root when available |
+| `theme` | Registry fallback ID |
+| `mode` | `system` |
+| `prefix` | `kireix` |
+| `matchMedia` | Browser `window.matchMedia` when available |
+| `observeSystem` | `true` |
+| `clearOnDestroy` | `false` |
+| `applyOptions` | Data attributes enabled, `dark` class, and native `color-scheme` enabled |
+| `onListenerError` | No callback |
 
-| Option | Type | Default |
-| --- | --- | --- |
-| `registry` | `KireixRegistry` | Required |
-| `target` | `KireixStyleTarget` | Browser document root |
-| `theme` | `string` | Registry fallback ID |
-| `mode` | `system \| light \| dark` | `system` |
-| `prefix` | `string` | `kireix` |
-| `observeSystem` | `boolean` | `true` |
-| `clearOnDestroy` | `boolean` | `false` |
-| `applyOptions` | `ApplyThemeOptions` | Defaults |
-| `onListenerError` | `KireixErrorHandler` | None |
+| Method | Behavior |
+| --- | --- |
+| `apply()` | Resolves, applies, and returns the current snapshot. |
+| `getSnapshot()` | Returns the current snapshot, applying it on the first read if needed. |
+| `setTheme(id)` | Loads the theme if needed, applies it, and returns a promise for the snapshot. |
+| `setMode(mode)` | Applies `light`, `dark`, or `system` and returns the snapshot. |
+| `subscribe(listener)` | Sends snapshots to a listener and returns an unsubscribe function. |
+| `destroy()` | Removes listeners and clears the target if requested. |
 
-Controller methods:
+## DOM, SSR, and persistence
 
-- `apply()` resolves and applies current state.
-- `getSnapshot()` returns current state, applying it on first browser read.
-- `setTheme(id)` ensures and applies a theme asynchronously.
-- `setMode(mode)` applies a mode synchronously.
-- `subscribe(listener)` returns an unsubscribe function.
-- `destroy()` releases listeners and optionally clears the target.
+| Helper | Behavior |
+| --- | --- |
+| `normalizeThemePrefix(prefix)` | Trims a CSS variable prefix, removes a leading `--`, replaces unsupported characters, and falls back to `kireix`. |
+| `resolveAppearance(mode, matchMedia?)` | Resolves a mode to `light` or `dark`. |
+| `serializeThemeVariables(theme, appearance, prefix?)` | Returns CSS declarations for a theme without a selector. |
+| `applyTheme(target, theme, appearance, options?)` | Writes CSS variables and optional theme metadata to a target. |
+| `clearTheme(target, options?)` | Removes applied variables and metadata. |
+| `createThemeStyle(theme, appearance, options?)` | Returns a complete CSS rule for use in a style element. |
+| `createThemeBootstrapScript(options)` | Returns an inline script that applies one resolved theme and can restore a saved mode. |
+| `createLocalStoragePreferenceAdapter(options?)` | Returns `read`, `write`, and `clear` methods for validated theme preferences. |
 
-## DOM helpers
-
-### `normalizeThemePrefix(prefix)`
-
-Trims a prefix, removes a leading `--`, replaces unsupported characters with hyphens, and falls back to `kireix`.
-
-### `resolveAppearance(mode, matchMedia?)`
-
-Resolves `system` to `light` or `dark`.
-
-### `serializeThemeVariables(theme, appearance, prefix?)`
-
-Returns compact CSS declarations without a selector.
-
-### `applyTheme(target, theme, appearance, options?)`
-
-Applies variables and optional state metadata to a style target.
-
-```ts
-applyTheme(document.documentElement, theme, 'dark', {
-  prefix: 'kireix',
-  attributes: true,
-  darkClass: 'dark',
-  colorScheme: true,
-})
-```
-
-### `clearTheme(target, options?)`
-
-Removes the variables and metadata controlled by `applyTheme()`.
-
-## SSR
-
-### `createThemeStyle(theme, appearance, options?)`
-
-Returns a complete CSS rule for a selected theme and appearance.
-
-### `createThemeBootstrapScript(options)`
-
-Returns an inline pre-hydration script for one resolved theme. It can restore mode from storage and apply the corresponding appearance.
-
-## Persistence
-
-### `createLocalStoragePreferenceAdapter(options?)`
-
-Returns `{ read, write, clear }`. The adapter validates stored theme IDs and modes and fails softly when storage is unavailable.
-
-## Presets
-
-### `premiumThemePlugin`
-
-Ready-to-register plugin containing all built-in themes.
-
-### `premiumThemes`
-
-Readonly list of built-in theme definitions.
-
-## Principal public types
-
-- `KireixTheme`
-- `KireixThemeDefinition`
-- `KireixThemeTokens`
-- `KireixThemeVariant`
-- `KireixPlugin`
-- `KireixRegistryOptions`
-- `KireixController`
-- `KireixControllerOptions`
-- `KireixSnapshot`
-- `KireixMode`
-- `KireixAppearance`
-- `KireixPreferences`
-- `KireixPreferenceAdapter`
+The main types are `KireixTheme`, `KireixThemeDefinition`, `KireixThemeTokens`, `KireixThemeVariant`, `KireixPlugin`, `KireixRegistryOptions`, `KireixController`, `KireixControllerOptions`, `KireixSnapshot`, `KireixMode`, `KireixAppearance`, `KireixPreferences`, and `KireixPreferenceAdapter`.

@@ -1,83 +1,55 @@
-# Getting Started
+# Getting started
 
-## Install
+Install Kireix with npm. The package requires Node.js 20.11 or later.
 
 ```bash
 npm install @blcklab/kireix
 ```
 
-## Apply a built-in theme
+## Apply a theme
 
-```ts
-import {
-  createKireix,
-  createThemeRegistry,
-  premiumThemePlugin,
-} from '@blcklab/kireix'
+Run this in your browser entry point. Registering the built-in themes also adds the default fallback, `kireix`.
+
+```js
+import { createKireix, createThemeRegistry, premiumThemePlugin } from '@blcklab/kireix'
 
 const registry = createThemeRegistry()
 registry.register(premiumThemePlugin)
 
-const kireix = createKireix({
-  registry,
-  target: document.documentElement,
-  theme: 'kireix-aurora',
-  mode: 'system',
-})
-
+const kireix = createKireix({ registry, theme: 'kireix-aurora', mode: 'system' })
 kireix.apply()
 ```
 
-Kireix now applies semantic CSS variables to `<html>`, sets `data-kireix-theme` and `data-kireix-appearance`, synchronizes the native `color-scheme`, and toggles the `dark` class when the resolved appearance is dark.
+Kireix sets CSS variables, `data-kireix-theme`, and `data-kireix-appearance` on `<html>`. It also sets the browser's `color-scheme` and toggles the `dark` class.
 
-## Use the variables
+## Style your page
 
 ```css
-:root {
-  font-family: var(--kireix-font-sans);
+body {
   color: var(--kireix-text);
   background: var(--kireix-canvas);
+  font-family: var(--kireix-font-sans);
 }
 
-.card {
-  color: var(--kireix-text);
-  background: var(--kireix-surface);
-  border: 1px solid var(--kireix-border);
-  border-radius: var(--kireix-radius-panel);
-  box-shadow: var(--kireix-shadow-soft);
-}
-
-.button-primary {
+.button {
   color: var(--kireix-on-accent);
   background: var(--kireix-accent);
   border-radius: var(--kireix-radius-control);
 }
 
-.button-primary:hover {
+.button:hover {
   background: var(--kireix-accent-hover);
 }
 ```
 
-## Change the theme or mode
+## Switch themes or modes
 
-```ts
+```js
 await kireix.setTheme('kireix-oceanic')
 kireix.setMode('dark')
-
-// Return to the operating-system preference.
 kireix.setMode('system')
 ```
 
-## Clean up
+Use `system` to follow the user's device preference. Call `kireix.destroy()` when the app or layout that owns it unmounts.
 
-Long-lived single-page applications should destroy a controller when its owning application or layout is removed.
-
-```ts
-kireix.destroy()
-```
-
-Set `clearOnDestroy: true` during controller creation when the controller should also remove Kireix variables, attributes, and the dark class from its target.
-
-## Next steps
-
-Read [Core concepts](./core-concepts.md), then choose the integration guide for [Vue](./frameworks/vue.md), [React](./frameworks/react.md), or [Vanilla JavaScript](./frameworks/vanilla.md).
+See the [token list](./design-tokens.md) or follow a guide for [plain JavaScript](./frameworks/vanilla.md), [Vue](./frameworks/vue.md), or [React](./frameworks/react.md).
